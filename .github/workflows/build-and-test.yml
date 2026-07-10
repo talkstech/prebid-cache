@@ -13,6 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Copy environment variables
+        run: cp .env.dist .env
+
       - name: Build the Docker containers
         run: docker compose up --build -d --remove-orphans --force-recreate --quiet-pull
 
