@@ -1,0 +1,17 @@
+services:
+  redis:
+    build:
+      context: .
+      dockerfile: docker/redis/Dockerfile
+    image: predid-cache-redis:local
+    env_file:
+      - ./.env
+    ports:
+      - "6380:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-p", "6379", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s

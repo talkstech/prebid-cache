@@ -13,7 +13,7 @@ request_limits:
 request_logging:
   referer_sampling_rate: 0.0
 backend:
-  type: "memory" # Switch to be "aerospike", "cassandra", "memcache", "ignite" or "redis" for production.
+  type: "redis" # Switch to be "aerospike", "cassandra", "memcache", "ignite" or "redis" for production.
 # aerospike:
 #   hosts: [ "aerospike.prebid.com" ]
 #   port: 3000
@@ -25,15 +25,17 @@ backend:
 #   config_host: "" # Configuration endpoint for auto discovery. Replaced at docker build.
 #   poll_interval_seconds: 30 # Node change polling interval when auto discovery is used
 #   hosts: "10.0.0.1:11211" # List of nodes when not using auto discovery. Can also use an array for multiple hosts. 
-# redis:
-#   host: "127.0.0.1"
-#   port: 6379
-#   password: ""
-#   db: 1
-#   expiration: 10   # in Minutes
-#   tls:
-#     enabled: false
-#     insecure_skip_verify: false
+  redis:
+    host: "127.0.0.1"
+    port: 6380
+    user: default
+    password: "default-pwd"
+    db: 0
+    request_limits:
+      max_ttl_seconds: 600
+    tls:
+      enabled: false
+      insecure_skip_verify: false
 # ignite:
 #   scheme: "http"
 #   host: "127.0.0.1"
