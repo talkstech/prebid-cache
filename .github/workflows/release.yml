@@ -20,4 +20,4 @@ jobs:
       env:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID_ECR_PROD }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY_ECR_PROD }}
-        ECR_REPO_NAME: "prebid-cache-stg"
+        ECR_REPO_NAME: "prebid-cache-prod"
