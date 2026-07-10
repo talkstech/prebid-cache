@@ -113,10 +113,10 @@ post_http_code=$(echo "$post_response" | tail -n1)
 post_body_response=$(echo "$post_response" | head -n -1)
 
 assert_eq "POST /cache returns 200" "200" "$post_http_code"
-assert_contains "POST response contains 'uuids'" "uuids" "$post_body_response"
+assert_contains "POST response contains 'responses'" "responses" "$post_body_response"
 
 # Extract the two UUIDs from the response JSON
-# Response format: {"uuids":[{"uuid":"..."},{"uuid":"..."}]}
+# Response format: {"responses":[{"uuid":"..."},{"uuid":"..."}]}
 UUID1=$(echo "$post_body_response" | grep -o '"uuid":"[^"]*"' | sed 's/"uuid":"//;s/"//' | sed -n '1p')
 UUID2=$(echo "$post_body_response" | grep -o '"uuid":"[^"]*"' | sed 's/"uuid":"//;s/"//' | sed -n '2p')
 

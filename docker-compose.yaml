@@ -1,9 +1,28 @@
 services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: predic-cache-app:local
+    networks:
+      internal:
+        aliases:
+          - app.internal
+    ports:
+      - "2424:2424"
+      - "2525:2525"
+    depends_on:
+      - redis
+
   redis:
     build:
       context: .
       dockerfile: docker/redis/Dockerfile
     image: predid-cache-redis:local
+    networks:
+      internal:
+        aliases:
+          - redis.internal
     env_file:
       - ./.env
     ports:
@@ -15,3 +34,6 @@ services:
       timeout: 3s
       retries: 5
       start_period: 5s
+
+networks:
+  internal:

@@ -1,3 +1,9 @@
+docker-reset:
+	docker compose down --volumes --remove-orphans && docker compose up -d --build
+test-app:
+	./tests/test_redis.sh && \
+	./tests/test_app.sh
+
 all:
 	@echo ""
 	@echo "  init: Install glide dependencies. Assumes go and glide are installed already."
