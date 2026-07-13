@@ -16,12 +16,9 @@ RUN go build \
     -o prebid-cache .
 
 # ── Runtime stage ─────────────────────────────────────────────────────────────
-FROM alpine:3.20
+FROM alpine:3.23
 
 ARG STAGE=stg
-
-# redis-server + redis-cli for health checks; supervisor for process management
-RUN apk add --no-cache redis supervisor
 
 # prebid-cache binary
 COPY --from=build /app/prebid-cache /usr/local/bin/prebid-cache
@@ -29,14 +26,8 @@ RUN chmod +x /usr/local/bin/prebid-cache
 
 # Stage-specific config files
 COPY deploy/${STAGE}/config.yaml /etc/prebid-cache/config.yaml
-COPY deploy/${STAGE}/redis.conf  /etc/redis/redis.conf
-COPY deploy/${STAGE}/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh
 
-# Process supervisor config and container entrypoint
-COPY deploy/supervisord.conf /etc/supervisord.conf
-
-# 2424 public API  |  2525 admin API  |  6379 Redis
+# 2424 public API  |  2525 admin API
 EXPOSE 2424 2525 6379
 
-ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/prebid-cache"]

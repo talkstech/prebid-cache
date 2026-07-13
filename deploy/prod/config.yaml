@@ -26,7 +26,7 @@ backend:
 #   poll_interval_seconds: 30 # Node change polling interval when auto discovery is used
 #   hosts: "10.0.0.1:11211" # List of nodes when not using auto discovery. Can also use an array for multiple hosts. 
   redis:
-    host: 127.0.0.1
+    host: redis.internal
     port: 6379
     user: default
     password: ""  # set via PBC_BACKEND_REDIS_PASSWORD env var
