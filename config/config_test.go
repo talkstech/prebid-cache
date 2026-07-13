@@ -1171,7 +1171,7 @@ func TestConfigurationValidateAndLog(t *testing.T) {
 		{msg: "config.rate_limiter.num_requests: 100", lvl: logrus.InfoLevel},
 		{msg: "config.request_limits.allow_setting_keys: false", lvl: logrus.InfoLevel},
 		{msg: "config.request_limits.max_ttl_seconds: 3600", lvl: logrus.InfoLevel},
-		{msg: "config.request_limits.max_size_bytes: 10240", lvl: logrus.InfoLevel},
+		{msg: "config.request_limits.max_size_bytes: 1000240", lvl: logrus.InfoLevel},
 		{msg: "config.request_limits.max_num_values: 10", lvl: logrus.InfoLevel},
 		{msg: "config.request_limits.max_header_size_bytes: 1048576", lvl: logrus.InfoLevel},
 		{msg: "config.request_logging.referer_sampling_rate: 0", lvl: logrus.InfoLevel},
@@ -1316,7 +1316,7 @@ func getExpectedDefaultConfig() Configuration {
 			RefererSamplingRate: 0.00,
 		},
 		RequestLimits: RequestLimits{
-			MaxSize:       10240,
+			MaxSize:       1000240,
 			MaxNumValues:  10,
 			MaxTTLSeconds: 3600,
 			MaxHeaderSize: 1048576,
@@ -1341,7 +1341,7 @@ func getExpectedFullConfigForTestFile() Configuration {
 			MaxRequestsPerSecond: 150,
 		},
 		RequestLimits: RequestLimits{
-			MaxSize:          10240,
+			MaxSize:          1000240,
 			MaxNumValues:     10,
 			MaxTTLSeconds:    5000,
 			AllowSettingKeys: true,
