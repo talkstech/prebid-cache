@@ -7,7 +7,7 @@ rate_limiter:
   enabled: false
   num_requests: 150
 request_limits:
-  max_size_bytes: 10240
+  max_size_bytes: 1000240
   max_num_values: 10
   max_ttl_seconds: 5000
   allow_setting_keys: true
